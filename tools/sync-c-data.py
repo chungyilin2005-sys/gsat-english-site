@@ -2,7 +2,7 @@
 """把 Excel 母檔「C級題庫_母檔.xlsx」的資料寫進 vocab-c.html。
 
 用法（在 gsat-english-site 資料夾內執行；只用 Python 內建模組，不需安裝套件）：
-    python tools/sync-c-data.py "C:\\...\\2_題庫母檔\\C級題庫_母檔.xlsx"
+    python tools/sync-c-data.py "C:\\cowork\\gsat-source\\2_題庫母檔\\C級題庫_母檔.xlsx"
 加上 --check 只比對、不寫檔。
 
 只會改寫 vocab-c.html 裡的兩行：
