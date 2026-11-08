@@ -13,6 +13,7 @@
 
 ```
 index.html             首頁，連到四個學習頁
+icon-192.png           加到手機主畫面時的捷徑圖示（各頁共用）
 vocab-a.html           A 級必背 244 字（單一檔案：CSS、JS、資料）
 vocab-b.html           B 級重要 1032 字
 vocab-c.html           C 級補強 807 字（2026-10 由 vocab-b.html 改作）
