@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>學測英文文法專題測驗</title>
+<!-- 與 vocab-quiz/grammar-exam.html 是同一份 50 題，正式版本以那頁為準 -->
+<link rel="canonical" href="https://nouploadweb.com/vocab-quiz/grammar-exam.html">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <meta name="apple-mobile-web-app-title" content="文法測驗">
@@ -328,5 +330,8 @@ applyTheme(curTheme);
 document.querySelectorAll('[data-theme-btn]').forEach(b=>b.addEventListener('click',()=>{curTheme=THEMES[(THEMES.indexOf(curTheme)+1)%3];applyTheme(curTheme);toast(TLABEL[curTheme])}));
 const prev=load();if(prev&&prev.mode){$('#resume').classList.remove('hidden');$('#resumeBtn').onclick=()=>{S=prev;start(S.mode,false)}}
 </script>
+<!-- NoUploadWeb 共用頁尾：/shared/nuw.js 會在這裡畫出「你可能也會用」（讀不到時保留這行回首頁連結） -->
+<div id="nuw-footer"><p style="text-align:center;font-size:14px;margin:32px 0 16px"><a href="https://nouploadweb.com/">更多免費小工具：NoUploadWeb 首頁</a></p></div>
+<script src="/shared/nuw.js" defer></script>
 </body>
 </html>

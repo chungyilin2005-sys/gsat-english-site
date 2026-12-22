@@ -5,19 +5,22 @@
 ## 1. 專案概要
 
 - 用途：學測英文單字與文法的互動學習網頁，部署在 GitHub Pages。有字卡、測驗、週計畫、考頻（或頻率）分析、列印字卡。
-- 儲存庫：`chungyilin2005-sys/gsat-english-site`，網址 `https://chungyilin2005-sys.github.io/gsat-english-site/`
+- 儲存庫：`chungyilin2005-sys/gsat-english-site`，網址 `https://nouploadweb.com/gsat-english-site/`（舊的 github.io 網址會自動轉過來）
 - 這是**舊站**。新站是 `chungyilin2005-sys/vocab-quiz`（通常 clone 在 `C:\cowork\vocab-quiz`），題庫的正式資料與設計說明都在那邊，請一併參考它的 `AGENTS.md`。兩個網站各自獨立，要分別 commit 與 push。
 - 維護者：Billy，非專業工程師。說明請用**繁體中文、台灣用語**，並交代前因後果，不要只給條列結論。
 
 ## 2. 檔案結構
 
 ```
-index.html             首頁，連到四個學習頁
-icon-192.png           加到手機主畫面時的捷徑圖示（各頁共用）
+index.html             首頁「單字表與列印字卡」，連到三個單字頁、vocab-quiz 與它的文法測驗
+manifest.webmanifest   PWA 設定（名稱、圖示）
+sw.js                  離線用 Service Worker：四個頁面網路優先，圖示等快取優先
+pwa.js                 註冊 sw.js、控制頁尾的安裝按鈕（首頁與三個單字頁共用）
+icon-*.png、og-image.png   圖示（192、512、maskable）與 1200×630 分享圖
 vocab-a.html           A 級必背 244 字（單一檔案：CSS、JS、資料）
 vocab-b.html           B 級重要 1032 字
 vocab-c.html           C 級補強 807 字（2026-10 由 vocab-b.html 改作）
-grammar.html           文法專題測驗
+grammar.html           文法專題測驗；與 vocab-quiz/grammar-exam.html 同題，canonical 指向那頁，首頁不再連到這裡
 tools/sync-ab-from-quiz.js   把 vocab-quiz 的 A、B 級詞性、同字族與例句同步進 vocab-a/b
 tools/sync-c-data.py         把 C 級 Excel 母檔資料寫進 vocab-c.html，並重新分週
 README.md              給人看的說明
@@ -79,7 +82,7 @@ C 級的字全部沒考過，所以 `vocab-c.html` 把這些換掉：排名與�
 
 | 決策 | 理由 |
 |---|---|
-| 三個單字頁各自獨立、資料內嵌，不讀外部 JSON | 單一檔案可直接開啟、部署簡單；代價是需要同步，所以才有 tools/ |
+| 三個單字頁各自獨立、資料內嵌，不讀外部 JSON | 單一檔案可直接開啟（`pwa.js`、共用頁尾讀不到也不影響使用）、部署簡單；代價是需要同步，所以才有 tools/ |
 | 同步程式只動 `RAW_WORDS`／`WEEKS_INFO` | 頁面程式、考頻欄位都是舊站獨有的，不該被題庫同步蓋掉 |
 | A、B 級以 vocab-quiz 為準、C 級以母檔為準 | A、B 的例句修正已在 vocab-quiz 完成；C 級排名、Zipf、優先度只存在母檔 |
 | C 級頁面的數字由資料算出 | 之後母檔增減單字，只需重跑同步程式 |
@@ -96,6 +99,10 @@ C 級的字全部沒考過，所以 `vocab-c.html` 把這些換掉：排名與�
 
 ## 7. 部署注意
 
+- 分工（2026-12）：本站負責查考頻、週計畫、列印字卡；刷題與發音在 vocab-quiz。各頁有自己的 title、description、canonical；頁尾的 `/shared/nuw.js` 由首頁儲存庫提供，本機單獨開啟時只會看到一行連結。首頁儲存庫的 `tools.json` 有本站的名稱與要列入 sitemap 的單字頁。
+- PWA（2026-12，比照 `C:\cowork\購物清單`）：改了頁面、`pwa.js`、圖示或 manifest，都要把 `sw.js` 的 `VERSION` 加 1。只快取清單內自己的檔案，不可加入廣告網域。grammar.html 是重複頁，刻意不列入離線快取，也不放 AdSense。
+- 每頁下方的「怎麼用」「常見問題」寫死在 HTML，FAQ 另有一份在 head 的 `ld+json`，兩邊要一起改。
+- 廣告空位 `#adSlot` 沒放廣告時要完全空白；說明、廣告、頁尾列印時由 `@media print` 隱藏。
 - Pages 由 `main` 分支根目錄提供。更新後若畫面沒變，請使用者按 Ctrl＋F5。
 - 同步或修改後，請先讓 Billy 確認再 commit 與 push。
 
