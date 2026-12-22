@@ -18,7 +18,7 @@ vocab-a.html           A 級必背 244 字（單一檔案：CSS、JS、資料）
 vocab-b.html           B 級重要 1032 字
 vocab-c.html           C 級補強 807 字（2026-10 由 vocab-b.html 改作）
 grammar.html           文法專題測驗
-tools/sync-ab-from-quiz.js   把 vocab-quiz 的 A、B 級詞性與例句同步進 vocab-a/b
+tools/sync-ab-from-quiz.js   把 vocab-quiz 的 A、B 級詞性、同字族與例句同步進 vocab-a/b
 tools/sync-c-data.py         把 C 級 Excel 母檔資料寫進 vocab-c.html，並重新分週
 README.md              給人看的說明
 AGENTS.md / CLAUDE.md  本檔與指向本檔的檔案
@@ -51,10 +51,10 @@ C 級（11 欄）：
 
 | 要同步 | 以誰為準 | 指令（在本資料夾執行） |
 |---|---|---|
-| A、B 級詞性與例句 | vocab-quiz 的 `data/A.json`、`B.json` | `node tools/sync-ab-from-quiz.js check <vocab-quiz資料夾>` 看差異，確認後改 `apply` |
+| A、B 級詞性、同字族與例句 | vocab-quiz 的 `data/A.json`、`B.json` | `node tools/sync-ab-from-quiz.js check <vocab-quiz資料夾>` 看差異，確認後改 `apply` |
 | C 級全部資料與週計畫 | Excel 母檔 `C級題庫_母檔.xlsx` | `python tools/sync-c-data.py <母檔路徑>`（加 `--check` 只比對） |
 
-- 兩支程式只改 `RAW_WORDS`（與 C 級的 `WEEKS_INFO`），頁面其他部分不動。A、B 級程式只改詞性和例句，單字清單對不上會中止。
+- 兩支程式只改 `RAW_WORDS`（與 C 級的 `WEEKS_INFO`），頁面其他部分不動。A、B 級程式只改詞性、同字族和例句，單字清單對不上會中止。同字族取自 vocab-quiz「解析」裡的「同字族：…。」（由母檔 L 欄產生），頁面的級別標記（如 `(4)＊`）會保留；母檔新增的同字族沒有級別，程式會提醒手動補上。
 - 不需安裝套件，只要 Node.js 與 Python 3。
 - 母檔在 `C:\cowork\gsat-source\2_題庫母檔\`（2026-10-29 起；`C:\學測英文單字練習_備份` 只是舊存檔）。同一儲存庫的 `4_建檔工具` 是當初從試卷 PDF 產生題庫的程式，**不要直接重跑**，會蓋掉母檔之後的人工修改；它的驗證程式（對照試卷與答案卷）可以用。
 - 單字總數、級別選單、週數、標題等在 C 級頁面是載入時由資料算出的，同步 C 級資料時不用另外改文字。A、B 頁面的這些數字（244、1032、26 週）是寫死的，如果單字總數變動要手動改。
