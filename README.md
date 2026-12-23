@@ -6,6 +6,7 @@
 |---|---|
 | `index.html` | 首頁，連到下面四個學習頁 |
 | `vocab-a.html` | 學測英文 A 級必背 244 單字互動學習系統 v1.1 |
+| `vocab-a-list.html` | A 級 244 字總表：單字直接寫在 HTML 裡，給搜尋引擎讀，也方便瀏覽和列印。表格由 `tools/build-a-list.js` 產生 |
 | `vocab-b.html` | 學測英文 B 級重要 1032 單字互動學習系統 v1.0 |
 | `vocab-c.html` | 學測英文 C 級補強 807 單字互動學習系統 v1.0（歷屆未考過的字，例句為自編） |
 | `grammar.html` | 學測英文文法專題測驗 |
@@ -35,6 +36,7 @@ A、B 級的字都考過，所以頁面圍繞歷屆考頻（積分、出現場�
 | 程式 | 用途 | 指令（在本資料夾內執行） |
 |---|---|---|
 | `tools/sync-ab-from-quiz.js` | 把 `vocab-quiz` 的 A、B 級詞性、同字族與例句同步到 `vocab-a.html`、`vocab-b.html`。只改這三欄 | `node tools/sync-ab-from-quiz.js check <vocab-quiz資料夾>` 先看會改幾處，改成 `apply` 才寫入 |
+| `tools/build-a-list.js` | 用 `vocab-a.html` 的資料重寫 `vocab-a-list.html` 的表格。A 級資料改過後要跑一次 | `node tools/build-a-list.js check` 先比對，改成 `apply` 才寫入 |
 | `tools/sync-c-data.py` | 把 C 級母檔（`C級題庫_母檔.xlsx`）的資料寫進 `vocab-c.html`，並重新分週 | `python tools/sync-c-data.py <母檔路徑>`，加 `--check` 只比對 |
 
 需要 Node.js 與 Python 3，不用另外安裝套件。改完請在本機開啟頁面確認，再 commit 與 push。
