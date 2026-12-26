@@ -14,7 +14,7 @@
 ```
 index.html             首頁「單字表與列印字卡」，連到三個單字頁、vocab-quiz 與它的文法測驗
 manifest.webmanifest   PWA 設定（名稱、圖示）
-sw.js                  離線用 Service Worker：九個頁面網路優先，圖示等快取優先
+sw.js                  離線用 Service Worker：十二個頁面網路優先，圖示等快取優先
 pwa.js                 註冊 sw.js、控制頁尾的安裝按鈕（首頁與三個單字頁共用）
 icon-*.png、og-image.png   圖示（192、512、maskable）與 1200×630 分享圖
 vocab-a.html           A 級必背 244 字（單一檔案：CSS、JS、資料）
@@ -22,11 +22,13 @@ vocab-a-list.html      A 級 244 字總表（靜態 HTML，給搜尋引擎讀；
 vocab-b.html           B 級重要 1032 字
 vocab-b-list.html、vocab-b-list-2～4.html   B 級 1032 字總表，依週次分四頁（靜態 HTML；整頁由 tools/build-b-list.py 產生，不要手改）
 vocab-c.html           C 級補強 807 字（2026-10 由 vocab-b.html 改作）
+vocab-c-list.html、vocab-c-list-2～3.html   C 級 807 字總表，依週次分三頁（靜態 HTML；整頁由 tools/build-c-list.py 產生，不要手改）
 grammar.html           文法專題測驗；與 vocab-quiz/grammar-exam.html 同題，canonical 指向那頁，首頁不再連到這裡
 tools/sync-ab-from-quiz.js   把 vocab-quiz 的 A、B 級詞性、同字族與例句同步進 vocab-a/b
 tools/build-a-list.js        用 vocab-a.html 的 RAW_WORDS 重寫 vocab-a-list.html 的表格
 tools/build-b-list.py        用 B 級 Excel 母檔產生 B 級總表四頁（版面與常見問題也寫在程式裡）
 tools/sync-c-data.py         把 C 級 Excel 母檔資料寫進 vocab-c.html，並重新分週
+tools/build-c-list.py        用 C 級 Excel 母檔產生 C 級總表三頁（讀檔與分週共用 sync-c-data.py）
 README.md              給人看的說明
 AGENTS.md / CLAUDE.md  本檔與指向本檔的檔案
 .nojekyll              讓 GitHub Pages 不經 Jekyll 處理
@@ -62,6 +64,7 @@ C 級（11 欄）：
 | A 級總表 `vocab-a-list.html` | `vocab-a.html`（先同步好） | `node tools/build-a-list.js check` 比對，改 `apply` 寫入；**A 級資料一有修改就要跑** |
 | B 級總表四頁 | B 級母檔；母檔沒有的正解次數、積分、出處、週次、同字族級別取自 `vocab-b.html`（先同步好） | `python tools/build-b-list.py C:\cowork\gsat-source\2_題庫母檔\B級題庫_母檔.xlsx --check` 比對，拿掉 `--check` 寫入；**B 級資料一有修改就要跑** |
 | C 級全部資料與週計畫 | Excel 母檔 `C級題庫_母檔.xlsx` | `python tools/sync-c-data.py <母檔路徑>`（加 `--check` 只比對） |
+| C 級總表三頁 | C 級母檔（先跑 `sync-c-data.py`） | `python tools/build-c-list.py C:\cowork\gsat-source\2_題庫母檔\C級題庫_母檔.xlsx --check` 比對，拿掉 `--check` 寫入；**C 級資料一有修改就要跑**；週數變了要改程式裡的 `PAGES` |
 
 - 兩支程式只改 `RAW_WORDS`（與 C 級的 `WEEKS_INFO`），頁面其他部分不動。A、B 級程式只改詞性、同字族和例句，單字清單對不上會中止。同字族取自 vocab-quiz「解析」裡的「同字族：…。」（由母檔 L 欄產生），頁面的級別標記（如 `(4)＊`）會保留；母檔新增的同字族沒有級別，程式會提醒手動補上。
 - 不需安裝套件，只要 Node.js 與 Python 3。
