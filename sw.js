@@ -5,7 +5,7 @@
 //   /tools.json 完全不攔截、不快取，直接交給瀏覽器
 //
 // ★ 每次改版（改了頁面、pwa.js、圖示、manifest 或本檔）都要把 VERSION 加 1
-const VERSION = 3;
+const VERSION = 4;
 const PREFIX = 'gsat-english-site-';
 const CACHE = PREFIX + 'v' + VERSION;
 
